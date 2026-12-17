@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'"><title>LKNZMZD FIXIT</title><link rel="stylesheet" href="style.css"></head>
+<body><header><span>LKNZMZD / FIXIT</span><span class="version">v0.1.0 · Local prototype</span></header>
+<main><section class="intro"><p class="eyebrow">TECHNICAL TRIAGE</p><h1>Find your next safe step.</h1><p>Describe the problem. Explore possible causes and safe next actions. No confirmed diagnoses, no automatic repair instructions.</p></section>
+<div class="layout"><section class="panel"><h2>Equipment intake</h2><form id="intake">
+<label for="category">Equipment category</label><select required id="category"><option value="">Choose category</option><option value="computer">Computer / laptop</option><option value="electronics">Small electronics</option><option value="appliance">Household appliance</option><option value="other">Other equipment</option></select>
+<label for="model">Manufacturer and model (optional)</label><input id="model" maxlength="150" placeholder="Exact model number">
+<label for="symptom">What is happening?</label><textarea id="symptom" required maxlength="2000" rows="5" placeholder="Symptoms, error code, what changed..."></textarea>
+<fieldset><legend>Any suspected danger?</legend><p class="muted">Smoke, sparks, burning smell, electric shock, damaged wiring, swelling battery, liquid exposure, unusual heat, gas smell, or other hazard.</p>
+<label class="choice"><input type="radio" name="hazard" value="yes" required> Yes / possible hazard</label>
+<label class="choice"><input type="radio" name="hazard" value="unknown" required checked> Unsure / not checked</label>
+<label class="choice"><input type="radio" name="hazard" value="no" required> None observed</label></fieldset>
+<label for="photo">Photo (optional, local preview only)</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><p class="muted" id="photo-note">Images are not analyzed, uploaded or included in exports.</p><img id="preview" alt="Selected equipment reference" hidden>
+<div class="actions"><button type="submit">Assess problem</button><button type="reset" class="secondary">Clear</button></div></form></section>
+<section class="panel" aria-labelledby="result-title"><h2 id="result-title">Troubleshooting report</h2><div id="result" aria-live="polite"><p class="muted">Complete equipment intake to create a report.</p></div><button id="export" class="secondary" disabled>Download report (JSON)</button></section></div>
+<footer>Privacy: no server, accounts, tracking or cloud AI in this version. Reports contain user-entered text; review before sharing. Not a substitute for professional repair or emergency assistance.</footer></main><script type="module" src="app.mjs"></script></body></html>
